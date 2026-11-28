@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Kategori{% endblock %}
+
+{% block content %}
+
+<style>
+    .category-form-page {
+        --bg: #111c2e;
+        --border: #263449;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --green: #34d399;
+        color: var(--text);
+        padding: 12px 0 40px;
+    }
+
+    .category-form-header {
+        margin-bottom: 25px;
+    }
+
+    .category-form-header h1 {
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin: 0 0 8px;
+    }
+
+    .category-form-header p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .category-form-container {
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .category-form-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .category-form-card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 22px 25px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .category-form-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(52, 211, 153, 0.12);
+        border-radius: 13px;
+        color: var(--green);
+        font-size: 22px;
+    }
+
+    .category-form-card-header h2 {
+        font-size: 17px;
+        margin: 0 0 5px;
+    }
+
+    .category-form-card-header p {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .category-form {
+        padding: 25px;
+    }
+
+    .category-field {
+        margin-bottom: 23px;
+    }
+
+    .category-field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 9px;
+        color: #e2e8f0;
+    }
+
+    .category-field input,
+    .category-field select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: #0b1220;
+        color: var(--text);
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .category-field input:focus,
+    .category-field select:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.1);
+    }
+
+    .category-field select {
+        cursor: pointer;
+    }
+
+    .category-field small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 8px;
+    }
+
+    .category-form-info {
+        display: flex;
+        gap: 10px;
+        padding: 13px 15px;
+        background: rgba(96, 165, 250, 0.07);
+        border: 1px solid rgba(96, 165, 250, 0.18);
+        border-radius: 9px;
+        color: #93c5fd;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .category-form-actions {
+        display: flex;
+        gap: 12px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
+
+    .category-form-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .category-submit {
+        flex: 1;
+        background: var(--green);
+        color: #06251b;
+        border: 1px solid var(--green);
+    }
+
+    .category-submit:hover {
+        background: #6ee7b7;
+        transform: translateY(-2px);
+    }
+
+    .category-cancel {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border);
+    }
+
+    .category-cancel:hover {
+        color: var(--text);
+        border-color: #64748b;
+    }
+
+    @media (max-width: 600px) {
+        .category-form-header h1 {
+            font-size: 24px;
+        }
+
+        .category-form-card-header,
+        .category-form {
+            padding: 20px;
+        }
+
+        .category-form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .category-form-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .category-form-btn {
+            transition: none;
+        }
+
+        .category-submit:hover {
+            transform: none;
+        }
+    }
+</style>
+
+<div class="category-form-page">
+
+    <div class="category-form-header">
+        <h1>Edit Kategori</h1>
+        <p>Perbarui nama atau jenis kategori transaksi.</p>
+    </div>
+
+    <div class="category-form-container">
+
+        <div class="category-form-card">
+
+            <div class="category-form-card-header">
+                <div class="category-form-icon">✎</div>
+
+                <div>
+                    <h2>Informasi Kategori</h2>
+                    <p>Ubah informasi kategori sesuai kebutuhanmu.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="category-form">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div class="category-field">
+                    <label for="name">Nama Kategori</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ category.name }}"
+                        placeholder="Contoh: Makanan"
+                        required
+                    >
+
+                    <small>
+                        Masukkan nama yang mudah dikenali.
+                    </small>
+                </div>
+
+                <div class="category-field">
+                    <label for="type">Jenis Kategori</label>
+
+                    <select id="type" name="type" required>
+
+                        <option
+                            value="income"
+                            {% if category.type == "income" %}selected{% endif %}
+                        >
+                            Pemasukan
+                        </option>
+
+                        <option
+                            value="expense"
+                            {% if category.type == "expense" %}selected{% endif %}
+                        >
+                            Pengeluaran
+                        </option>
+
+                    </select>
+
+                    <small>
+                        Tentukan apakah kategori digunakan untuk pemasukan atau pengeluaran.
+                    </small>
+                </div>
+
+                <div class="category-form-info">
+                    <span>ⓘ</span>
+                    <span>
+                        Perubahan jenis kategori dapat memengaruhi pengelompokan transaksi yang menggunakan kategori ini. Pastikan perubahan sudah sesuai.
+                    </span>
+                </div>
+
+                <div class="category-form-actions">
+
+                    <a
+                        href="{{ url_for('categories.index') }}"
+                        class="category-form-btn category-cancel"
+                    >
+                        ← Batal
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="category-form-btn category-submit"
+                    >
+                        ✓ Simpan Perubahan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

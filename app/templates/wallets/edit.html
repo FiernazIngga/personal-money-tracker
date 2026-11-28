@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Dompet{% endblock %}
+
+{% block content %}
+
+<style>
+    .edit-wallet-page {
+        --wallet-bg: #111c2e;
+        --wallet-border: #263449;
+        --wallet-text: #f1f5f9;
+        --wallet-muted: #94a3b8;
+        --wallet-green: #34d399;
+        --wallet-blue: #60a5fa;
+
+        color: var(--wallet-text);
+        padding: 12px 0 40px;
+    }
+
+    .edit-wallet-header {
+        margin-bottom: 25px;
+    }
+
+    .edit-wallet-header h1 {
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin: 0 0 8px;
+    }
+
+    .edit-wallet-header p {
+        color: var(--wallet-muted);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .edit-wallet-container {
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .edit-wallet-card {
+        background: var(--wallet-bg);
+        border: 1px solid var(--wallet-border);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .edit-wallet-card-header {
+        padding: 22px 25px;
+        border-bottom: 1px solid var(--wallet-border);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .edit-wallet-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(52, 211, 153, 0.12);
+        border-radius: 13px;
+        font-size: 23px;
+        color: var(--wallet-green);
+    }
+
+    .edit-wallet-card-header h2 {
+        font-size: 17px;
+        margin: 0 0 5px;
+        font-weight: 700;
+    }
+
+    .edit-wallet-card-header p {
+        color: var(--wallet-muted);
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .edit-wallet-form {
+        padding: 25px;
+    }
+
+    .edit-wallet-field {
+        margin-bottom: 23px;
+    }
+
+    .edit-wallet-field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 9px;
+        color: #e2e8f0;
+    }
+
+    .edit-wallet-field input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border-radius: 9px;
+        border: 1px solid var(--wallet-border);
+        background: #0b1220;
+        color: var(--wallet-text);
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .edit-wallet-field input::placeholder {
+        color: #64748b;
+    }
+
+    .edit-wallet-field input:focus {
+        border-color: var(--wallet-green);
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.1);
+    }
+
+    .edit-wallet-field small {
+        display: block;
+        color: var(--wallet-muted);
+        font-size: 11px;
+        margin-top: 8px;
+    }
+
+    .edit-wallet-info {
+        display: flex;
+        gap: 10px;
+        padding: 13px 15px;
+        background: rgba(96, 165, 250, 0.07);
+        border: 1px solid rgba(96, 165, 250, 0.18);
+        border-radius: 9px;
+        color: #93c5fd;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .edit-wallet-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-top: 20px;
+        border-top: 1px solid var(--wallet-border);
+    }
+
+    .edit-wallet-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .edit-wallet-submit {
+        flex: 1;
+        background: var(--wallet-green);
+        color: #06251b;
+        border: 1px solid var(--wallet-green);
+    }
+
+    .edit-wallet-submit:hover {
+        background: #6ee7b7;
+        border-color: #6ee7b7;
+        transform: translateY(-2px);
+    }
+
+    .edit-wallet-cancel {
+        background: transparent;
+        color: var(--wallet-muted);
+        border: 1px solid var(--wallet-border);
+    }
+
+    .edit-wallet-cancel:hover {
+        color: var(--wallet-text);
+        border-color: #64748b;
+        background: rgba(148, 163, 184, 0.06);
+    }
+
+    @media (max-width: 600px) {
+        .edit-wallet-header h1 {
+            font-size: 24px;
+        }
+
+        .edit-wallet-card-header,
+        .edit-wallet-form {
+            padding: 20px;
+        }
+
+        .edit-wallet-actions {
+            flex-direction: column-reverse;
+        }
+
+        .edit-wallet-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .edit-wallet-btn {
+            transition: none;
+        }
+
+        .edit-wallet-submit:hover {
+            transform: none;
+        }
+    }
+</style>
+
+<div class="edit-wallet-page">
+
+    <div class="edit-wallet-header">
+        <h1>Edit Dompet</h1>
+        <p>Perbarui informasi dompet yang kamu miliki.</p>
+    </div>
+
+    <div class="edit-wallet-container">
+
+        <div class="edit-wallet-card">
+
+            <div class="edit-wallet-card-header">
+                <div class="edit-wallet-icon">✎</div>
+
+                <div>
+                    <h2>Informasi Dompet</h2>
+                    <p>Ubah nama atau saldo awal dompetmu.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="edit-wallet-form">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div class="edit-wallet-field">
+                    <label for="name">Nama Dompet</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ account.name }}"
+                        placeholder="Contoh: Dompet Utama"
+                        maxlength="100"
+                        required
+                    >
+
+                    <small>
+                        Gunakan nama yang mudah dikenali, misalnya Dompet Utama atau Rekening Bank.
+                    </small>
+                </div>
+
+                <div class="edit-wallet-field">
+                    <label for="initial_balance">Saldo Awal (Rp)</label>
+
+                    <input
+                        type="number"
+                        id="initial_balance"
+                        name="initial_balance"
+                        value="{{ account.initial_balance }}"
+                        min="0"
+                        step="any"
+                        required
+                    >
+
+                    <small>
+                        Masukkan saldo awal dompet dalam rupiah.
+                    </small>
+                </div>
+
+                <div class="edit-wallet-info">
+                    <span>ⓘ</span>
+                    <span>
+                        Pastikan informasi yang dimasukkan sudah benar sebelum menyimpan perubahan.
+                    </span>
+                </div>
+
+                <div class="edit-wallet-actions">
+
+                    <a
+                        href="{{ url_for('wallets.index') }}"
+                        class="edit-wallet-btn edit-wallet-cancel"
+                    >
+                        ← Batal
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="edit-wallet-btn edit-wallet-submit"
+                    >
+                        ✓ Simpan Perubahan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Tambah Dompet{% endblock %}
+
+{% block content %}
+
+<style>
+    .add-wallet-page {
+        --wallet-bg: #111c2e;
+        --wallet-border: #263449;
+        --wallet-text: #f1f5f9;
+        --wallet-muted: #94a3b8;
+        --wallet-green: #34d399;
+        --wallet-blue: #60a5fa;
+
+        color: var(--wallet-text);
+        padding: 12px 0 40px;
+    }
+
+    .add-wallet-header {
+        margin-bottom: 25px;
+    }
+
+    .add-wallet-header h1 {
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin: 0 0 8px;
+    }
+
+    .add-wallet-header p {
+        color: var(--wallet-muted);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .add-wallet-container {
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .add-wallet-card {
+        background: var(--wallet-bg);
+        border: 1px solid var(--wallet-border);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .add-wallet-card-header {
+        padding: 22px 25px;
+        border-bottom: 1px solid var(--wallet-border);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .add-wallet-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(52, 211, 153, 0.12);
+        border-radius: 13px;
+        font-size: 23px;
+        color: var(--wallet-green);
+    }
+
+    .add-wallet-card-header h2 {
+        font-size: 17px;
+        margin: 0 0 5px;
+        font-weight: 700;
+    }
+
+    .add-wallet-card-header p {
+        color: var(--wallet-muted);
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .add-wallet-form {
+        padding: 25px;
+    }
+
+    .add-wallet-field {
+        margin-bottom: 23px;
+    }
+
+    .add-wallet-field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 9px;
+        color: #e2e8f0;
+    }
+
+    .add-wallet-field input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border-radius: 9px;
+        border: 1px solid var(--wallet-border);
+        background: #0b1220;
+        color: var(--wallet-text);
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .add-wallet-field input::placeholder {
+        color: #64748b;
+    }
+
+    .add-wallet-field input:focus {
+        border-color: var(--wallet-green);
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.1);
+    }
+
+    .add-wallet-field small {
+        display: block;
+        color: var(--wallet-muted);
+        font-size: 11px;
+        margin-top: 8px;
+    }
+
+    .add-wallet-info {
+        display: flex;
+        gap: 10px;
+        padding: 13px 15px;
+        background: rgba(96, 165, 250, 0.07);
+        border: 1px solid rgba(96, 165, 250, 0.18);
+        border-radius: 9px;
+        color: #93c5fd;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .add-wallet-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-top: 20px;
+        border-top: 1px solid var(--wallet-border);
+    }
+
+    .add-wallet-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .add-wallet-submit {
+        flex: 1;
+        background: var(--wallet-green);
+        color: #06251b;
+        border: 1px solid var(--wallet-green);
+    }
+
+    .add-wallet-submit:hover {
+        background: #6ee7b7;
+        border-color: #6ee7b7;
+        transform: translateY(-2px);
+    }
+
+    .add-wallet-cancel {
+        background: transparent;
+        color: var(--wallet-muted);
+        border: 1px solid var(--wallet-border);
+    }
+
+    .add-wallet-cancel:hover {
+        color: var(--wallet-text);
+        border-color: #64748b;
+        background: rgba(148, 163, 184, 0.06);
+    }
+
+    @media (max-width: 600px) {
+        .add-wallet-header h1 {
+            font-size: 24px;
+        }
+
+        .add-wallet-card-header,
+        .add-wallet-form {
+            padding: 20px;
+        }
+
+        .add-wallet-actions {
+            flex-direction: column-reverse;
+        }
+
+        .add-wallet-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .add-wallet-btn {
+            transition: none;
+        }
+
+        .add-wallet-submit:hover {
+            transform: none;
+        }
+    }
+</style>
+
+<div class="add-wallet-page">
+
+    <div class="add-wallet-header">
+        <h1>Tambah Dompet</h1>
+        <p>Tambahkan dompet baru untuk mulai mengelola keuanganmu.</p>
+    </div>
+
+    <div class="add-wallet-container">
+
+        <div class="add-wallet-card">
+
+            <div class="add-wallet-card-header">
+                <div class="add-wallet-icon">＋</div>
+
+                <div>
+                    <h2>Informasi Dompet</h2>
+                    <p>Masukkan informasi dompet yang ingin ditambahkan.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="add-wallet-form">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div class="add-wallet-field">
+                    <label for="name">Nama Dompet</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Contoh: BCA, DANA, Tunai"
+                        maxlength="100"
+                        required
+                    >
+
+                    <small>
+                        Berikan nama yang mudah dikenali, misalnya BCA, DANA, atau Dompet Tunai.
+                    </small>
+                </div>
+
+                <div class="add-wallet-field">
+                    <label for="initial_balance">Saldo Awal (Rp)</label>
+
+                    <input
+                        type="number"
+                        id="initial_balance"
+                        name="initial_balance"
+                        min="0"
+                        step="any"
+                        placeholder="Contoh: 500000"
+                        required
+                    >
+
+                    <small>
+                        Masukkan jumlah saldo yang tersedia saat pertama kali membuat dompet.
+                    </small>
+                </div>
+
+                <div class="add-wallet-info">
+                    <span>ⓘ</span>
+                    <span>
+                        Saldo awal merupakan jumlah uang yang sudah tersedia di dompet sebelum transaksi dicatat.
+                    </span>
+                </div>
+
+                <div class="add-wallet-actions">
+
+                    <a
+                        href="{{ url_for('wallets.index') }}"
+                        class="add-wallet-btn add-wallet-cancel"
+                    >
+                        ← Kembali
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="add-wallet-btn add-wallet-submit"
+                    >
+                        ＋ Simpan Dompet
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

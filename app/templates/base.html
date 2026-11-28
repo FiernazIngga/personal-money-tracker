@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Personal Money Tracker{% endblock %}</title>
+
+    <style>
+        :root {
+            --bg: #0b1220;
+            --surface: #111c2e;
+            --surface-hover: #1e293b;
+            --border: #263449;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --green: #34d399;
+            --green-dark: #064e3b;
+            --red: #fb7185;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            background: rgba(17, 28, 46, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 0 5%;
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* LOGO */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--text);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--green);
+            color: #064e3b;
+            font-size: 21px;
+        }
+
+        .brand span {
+            color: var(--green);
+        }
+
+        /* NAVIGATION */
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 11px 16px;
+            border-radius: 9px;
+            transition: 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--green);
+            background: rgba(52, 211, 153, 0.08);
+        }
+
+        /* BUTTONS */
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 19px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+            border: none;
+        }
+
+        .btn-login {
+            color: var(--text);
+            border: 1px solid var(--border);
+            background: transparent;
+        }
+
+        .btn-login:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .btn-register {
+            color: #064e3b;
+            background: var(--green);
+        }
+
+        .btn-register:hover {
+            background: #6ee7b7;
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            color: var(--red);
+            background: rgba(251, 113, 133, 0.08);
+            border: 1px solid rgba(251, 113, 133, 0.2);
+        }
+
+        .btn-logout:hover {
+            background: rgba(251, 113, 133, 0.16);
+        }
+
+        /* MOBILE MENU */
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* FLASH MESSAGE */
+
+        .flash-container {
+            max-width: 1400px;
+            margin: 20px auto 0;
+            padding: 0 5%;
+        }
+
+        .flash-message {
+            padding: 15px 18px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid transparent;
+            animation: slideDown 0.35s ease;
+        }
+
+        .flash-message::before {
+            font-size: 17px;
+        }
+
+        .flash-success {
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(52, 211, 153, 0.2);
+        }
+
+        .flash-success::before {
+            content: "✓";
+        }
+
+        .flash-danger,
+        .flash-error {
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.1);
+            border-color: rgba(251, 113, 133, 0.2);
+        }
+
+        .flash-danger::before,
+        .flash-error::before {
+            content: "!";
+        }
+
+        .flash-warning {
+            color: #fcd34d;
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .flash-warning::before {
+            content: "⚠";
+        }
+
+        .flash-info {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(96, 165, 250, 0.2);
+        }
+
+        .flash-info::before {
+            content: "i";
+        }
+
+        .flash-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 19px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .flash-close:hover {
+            opacity: 1;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 5% 50px;
+            min-height: calc(100vh - 75px);
+        }
+
+        /* ANIMATION */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .nav-container {
+                min-height: 68px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                padding: 20px 5%;
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+                animation: slideDown 0.25s ease;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 13px;
+            }
+
+            .nav-actions {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                padding-top: 12px;
+                border-top: 1px solid var(--border);
+            }
+
+            .nav-btn {
+                width: 100%;
+                padding: 13px;
+            }
+
+            main {
+                padding: 20px 4% 35px;
+            }
+
+            .flash-container {
+                padding: 0 4%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="{{ url_for('index') }}" class="brand">
+                <div class="brand-icon">₿</div>
+                <div>Money<span>Tracker</span></div>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="navMenu">
+                ☰
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    Home
+                </a>
+
+                {% if current_user.is_authenticated %}
+
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">
+                        Dashboard
+                    </a>
+
+                    <div class="nav-actions">
+
+                        <form action="{{ url_for('auth.logout') }}" method="POST">
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}">
+
+                            <button type="submit" class="nav-btn btn-logout">
+                                ↪ Logout
+                            </button>
+                        </form>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="nav-actions">
+
+                        <a href="{{ url_for('auth.login') }}"
+                           class="nav-btn btn-login">
+                            Login
+                        </a>
+
+                        <a href="{{ url_for('auth.register') }}"
+                           class="nav-btn btn-register">
+                            Register →
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div class="flash-container">
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message flash-{{ category }}">
+
+                        <span>{{ message }}</span>
+
+                        <button
+                            type="button"
+                            class="flash-close"
+                            aria-label="Tutup notifikasi">
+                            &times;
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Mobile navigation
+            const menuToggle = document.getElementById("menuToggle");
+            const navMenu = document.getElementById("navMenu");
+
+            menuToggle.addEventListener("click", function () {
+
+                const isOpen = navMenu.classList.toggle("active");
+
+                menuToggle.setAttribute("aria-expanded", isOpen);
+                menuToggle.textContent = isOpen ? "✕" : "☰";
+
+            });
+
+            // Close mobile menu after clicking a link
+            document.querySelectorAll(".nav-link").forEach(link => {
+
+                link.addEventListener("click", function () {
+                    navMenu.classList.remove("active");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                    menuToggle.textContent = "☰";
+                });
+
+            });
+
+            // Flash message close button
+            document.querySelectorAll(".flash-close").forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    const message = this.closest(".flash-message");
+
+                    message.style.opacity = "0";
+                    message.style.transform = "translateY(-8px)";
+
+                    setTimeout(() => {
+                        message.remove();
+                    }, 250);
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

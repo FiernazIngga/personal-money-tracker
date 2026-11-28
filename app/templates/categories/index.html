@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}Kategori Saya{% endblock %}
+
+{% block content %}
+
+<style>
+    .category-page {
+        --bg: #111c2e;
+        --border: #263449;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --green: #34d399;
+        --red: #fb7185;
+        color: var(--text);
+        padding: 12px 0 40px;
+    }
+
+    .category-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .category-header h1 {
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin: 0 0 8px;
+    }
+
+    .category-header p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .category-add-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: var(--green);
+        color: #06251b;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .category-add-btn:hover {
+        background: #6ee7b7;
+        transform: translateY(-2px);
+    }
+
+    .category-section {
+        margin-bottom: 30px;
+    }
+
+    .category-section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .category-section-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 20px;
+    }
+
+    .income-icon {
+        color: var(--green);
+        background: rgba(52, 211, 153, 0.12);
+    }
+
+    .expense-icon {
+        color: var(--red);
+        background: rgba(251, 113, 133, 0.12);
+    }
+
+    .category-section-header h2 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    .category-section-header p {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 14px;
+    }
+
+    .category-card {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 17px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        transition: 0.2s ease;
+        animation: categoryAppear 0.35s ease both;
+    }
+
+    .category-card:hover {
+        border-color: #465a73;
+        transform: translateY(-3px);
+    }
+
+    .category-card-icon {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        font-size: 18px;
+    }
+
+    .category-card-name {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+    }
+
+    .category-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .category-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.2s ease;
+    }
+
+    .category-edit {
+        color: #60a5fa;
+    }
+
+    .category-edit:hover {
+        background: rgba(96, 165, 250, 0.12);
+        border-color: #60a5fa;
+    }
+
+    .category-delete {
+        color: var(--red);
+    }
+
+    .category-delete:hover {
+        background: rgba(251, 113, 133, 0.12);
+        border-color: var(--red);
+    }
+
+    .category-delete-form {
+        margin: 0;
+    }
+
+    .category-empty {
+        background: var(--bg);
+        border: 1px dashed #3b4b61;
+        border-radius: 13px;
+        padding: 28px 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .category-empty span {
+        display: block;
+        font-size: 25px;
+        margin-bottom: 9px;
+    }
+
+    @keyframes categoryAppear {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .category-header h1 {
+            font-size: 24px;
+        }
+
+        .category-add-btn {
+            width: 100%;
+        }
+
+        .category-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .category-card,
+        .category-add-btn {
+            animation: none;
+            transition: none;
+        }
+
+        .category-card:hover,
+        .category-add-btn:hover {
+            transform: none;
+        }
+    }
+</style>
+
+<div class="category-page">
+
+    <div class="category-header">
+        <div>
+            <h1>Kategori Saya</h1>
+            <p>Kelola kategori untuk mengelompokkan transaksi keuanganmu.</p>
+        </div>
+
+        <a href="{{ url_for('categories.add') }}" class="category-add-btn">
+            ＋ Tambah Kategori
+        </a>
+    </div>
+
+    <!-- KATEGORI PEMASUKAN -->
+    <section class="category-section">
+
+        <div class="category-section-header">
+            <div class="category-section-icon income-icon">↙</div>
+
+            <div>
+                <h2>Pemasukan</h2>
+                <p>Kategori untuk setiap uang yang kamu terima.</p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+
+            {% for category in categories if category.type == "income" %}
+
+                <div class="category-card">
+
+                    <div class="category-card-icon income-icon">＋</div>
+
+                    <div class="category-card-name">
+                        {{ category.name }}
+                    </div>
+
+                    <div class="category-actions">
+
+                        <a
+                            href="{{ url_for('categories.edit', category_id=category.id) }}"
+                            class="category-action category-edit"
+                            title="Edit kategori"
+                            aria-label="Edit kategori {{ category.name }}"
+                        >
+                            ✎
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('categories.delete', category_id=category.id) }}"
+                            class="category-delete-form"
+                            onsubmit="return confirm('Yakin ingin menghapus kategori ini?')"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="category-action category-delete"
+                                title="Hapus kategori"
+                                aria-label="Hapus kategori {{ category.name }}"
+                            >
+                                ×
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="category-empty">
+                    <span>＋</span>
+                    Belum ada kategori pemasukan.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- KATEGORI PENGELUARAN -->
+    <section class="category-section">
+
+        <div class="category-section-header">
+            <div class="category-section-icon expense-icon">↗</div>
+
+            <div>
+                <h2>Pengeluaran</h2>
+                <p>Kategori untuk setiap uang yang kamu keluarkan.</p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+
+            {% for category in categories if category.type == "expense" %}
+
+                <div class="category-card">
+
+                    <div class="category-card-icon expense-icon">−</div>
+
+                    <div class="category-card-name">
+                        {{ category.name }}
+                    </div>
+
+                    <div class="category-actions">
+
+                        <a
+                            href="{{ url_for('categories.edit', category_id=category.id) }}"
+                            class="category-action category-edit"
+                            title="Edit kategori"
+                            aria-label="Edit kategori {{ category.name }}"
+                        >
+                            ✎
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('categories.delete', category_id=category.id) }}"
+                            class="category-delete-form"
+                            onsubmit="return confirm('Yakin ingin menghapus kategori ini?')"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="category-action category-delete"
+                                title="Hapus kategori"
+                                aria-label="Hapus kategori {{ category.name }}"
+                            >
+                                ×
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="category-empty">
+                    <span>−</span>
+                    Belum ada kategori pengeluaran.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

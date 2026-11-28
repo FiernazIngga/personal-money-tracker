@@ -1,0 +1,852 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard Keuangan - Money Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard {
+        --bg: #0b1220;
+        --surface: #111c2e;
+        --surface-2: #172438;
+        --border: #263449;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --green: #34d399;
+        --red: #fb7185;
+        --blue: #60a5fa;
+
+        background: var(--bg);
+        color: var(--text);
+        padding: 35px;
+        border-radius: 18px;
+        font-family: Arial, sans-serif;
+        min-height: 80vh;
+    }
+
+    .dashboard * {
+        box-sizing: border-box;
+    }
+
+    .dashboard h1,
+    .dashboard h2,
+    .dashboard h3,
+    .dashboard p {
+        margin-top: 0;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 28px;
+        letter-spacing: -0.7px;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .period-badge {
+        background: rgba(52, 211, 153, 0.1);
+        color: var(--green);
+        border: 1px solid rgba(52, 211, 153, 0.2);
+        border-radius: 30px;
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    /* Balance */
+
+    .balance-card {
+        background: linear-gradient(120deg, #064e3b, #065f46, #047857);
+        border-radius: 18px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 25px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .balance-card::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 50%;
+        right: -70px;
+        top: -120px;
+        box-shadow:
+            0 0 0 25px rgba(255,255,255,0.025),
+            0 0 0 50px rgba(255,255,255,0.025);
+    }
+
+    .balance-label {
+        color: #a7f3d0;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .balance-amount {
+        font-size: clamp(30px, 5vw, 42px);
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .balance-description {
+        color: #a7f3d0;
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    .balance-icon {
+        position: absolute;
+        right: 30px;
+        bottom: 25px;
+        font-size: 45px;
+        opacity: 0.2;
+    }
+
+    /* Summary */
+
+    .section-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 17px;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 35px;
+    }
+
+    .summary-card {
+        padding: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        transition: 0.25s ease;
+        min-width: 0;
+    }
+
+    .summary-card:hover {
+        transform: translateY(-4px);
+        border-color: #475569;
+    }
+
+    .summary-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+    }
+
+    .summary-label {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .summary-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+    }
+
+    .icon-income {
+        background: rgba(52,211,153,0.12);
+        color: var(--green);
+    }
+
+    .icon-expense {
+        background: rgba(251,113,133,0.12);
+        color: var(--red);
+    }
+
+    .icon-balance {
+        background: rgba(96,165,250,0.12);
+        color: var(--blue);
+    }
+
+    .summary-amount {
+        font-size: clamp(18px, 2.2vw, 23px);
+        font-weight: 800;
+        overflow-wrap: anywhere;
+        margin-bottom: 8px;
+    }
+
+    .summary-note {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 0;
+    }
+
+    .text-income {
+        color: var(--green);
+    }
+
+    .text-expense {
+        color: var(--red);
+    }
+
+    .text-balance {
+        color: var(--blue);
+    }
+
+    /* Wallet */
+
+    .wallet-section {
+        margin-bottom: 35px;
+    }
+
+    .wallet-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .wallet-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        transition: 0.25s ease;
+    }
+
+    .wallet-card:hover {
+        border-color: var(--green);
+        transform: translateY(-3px);
+    }
+
+    .wallet-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .wallet-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: rgba(52,211,153,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .wallet-label {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .wallet-name {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .wallet-amount {
+        font-size: 20px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+        margin-bottom: 0;
+    }
+
+    .empty-state {
+        background: var(--surface);
+        border: 1px dashed #475569;
+        border-radius: 14px;
+        padding: 35px 20px;
+        text-align: center;
+        color: var(--muted);
+    }
+
+    .empty-state span {
+        display: block;
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    /* Transactions */
+
+    .transaction-section {
+        margin-bottom: 35px;
+    }
+
+    .transaction-container {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .transaction-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .transaction-header h2 {
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+
+    .transaction-header p {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 0;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .transaction-table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        text-align: left;
+    }
+
+    .transaction-table th {
+        background: rgba(255,255,255,0.025);
+        padding: 15px 20px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .transaction-table td {
+        padding: 17px 20px;
+        border-top: 1px solid rgba(255,255,255,0.05);
+        font-size: 13px;
+    }
+
+    .transaction-table tbody tr {
+        transition: 0.2s ease;
+    }
+
+    .transaction-table tbody tr:hover {
+        background: rgba(255,255,255,0.025);
+    }
+
+    .category-name {
+        font-weight: 600;
+    }
+
+    .wallet-name-table {
+        color: var(--muted);
+    }
+
+    .type-badge {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .badge-income {
+        background: rgba(52,211,153,0.12);
+        color: var(--green);
+    }
+
+    .badge-expense {
+        background: rgba(251,113,133,0.12);
+        color: var(--red);
+    }
+
+    .amount-income {
+        color: var(--green);
+        font-weight: 700;
+    }
+
+    .amount-expense {
+        color: var(--red);
+        font-weight: 700;
+    }
+
+    /* Menu */
+
+    .menu-section {
+        margin-bottom: 10px;
+    }
+
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .menu-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+        text-decoration: none;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        transition: 0.25s ease;
+    }
+
+    .menu-card:hover {
+        border-color: var(--green);
+        transform: translateY(-3px);
+        background: var(--surface-2);
+    }
+
+    .menu-icon {
+        min-width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 21px;
+        background: rgba(52,211,153,0.1);
+    }
+
+    .menu-info h3 {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .menu-info p {
+        color: var(--muted);
+        font-size: 11px;
+        margin-bottom: 0;
+    }
+
+    .menu-arrow {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 18px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
+        .summary-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .wallet-grid,
+        .menu-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .dashboard {
+            padding: 20px 14px;
+            border-radius: 12px;
+        }
+
+        .dashboard-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .dashboard-header h1 {
+            font-size: 24px;
+        }
+
+        .summary-grid,
+        .wallet-grid,
+        .menu-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .balance-card {
+            padding: 25px 20px;
+        }
+
+        .balance-icon {
+            right: 15px;
+            bottom: 15px;
+            font-size: 35px;
+        }
+
+        .summary-card {
+            padding: 18px;
+        }
+
+        .wallet-card {
+            padding: 18px;
+        }
+
+        .transaction-table th,
+        .transaction-table td {
+            padding: 14px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .summary-card,
+        .wallet-card,
+        .menu-card {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Dashboard Keuangan 👋</h1>
+            <p>Selamat datang! Berikut ringkasan kondisi keuanganmu.</p>
+        </div>
+
+        <div class="period-badge">
+            ◷ {{ month_name }}
+        </div>
+    </header>
+
+
+    <!-- TOTAL SALDO -->
+
+    <section class="balance-card">
+
+        <div class="balance-label">
+            Total Saldo Keseluruhan
+        </div>
+
+        <div class="balance-amount">
+            Rp{{ "{:,.0f}".format(total_balance).replace(",", ".") }}
+        </div>
+
+        <p class="balance-description">
+            Total saldo dari seluruh dompet yang kamu miliki.
+        </p>
+
+        <div class="balance-icon">💳</div>
+
+    </section>
+
+
+    <!-- RINGKASAN BULANAN -->
+
+    <section>
+
+        <h2 class="section-title">
+            Ringkasan Bulanan
+        </h2>
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">Total Pemasukan</span>
+                    <div class="summary-icon icon-income">↗</div>
+                </div>
+
+                <h3 class="summary-amount text-income">
+                    + Rp{{ "{:,.0f}".format(total_income).replace(",", ".") }}
+                </h3>
+
+                <p class="summary-note">
+                    Total uang yang masuk bulan ini
+                </p>
+            </div>
+
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">Total Pengeluaran</span>
+                    <div class="summary-icon icon-expense">↘</div>
+                </div>
+
+                <h3 class="summary-amount text-expense">
+                    - Rp{{ "{:,.0f}".format(total_expense).replace(",", ".") }}
+                </h3>
+
+                <p class="summary-note">
+                    Total uang yang keluar bulan ini
+                </p>
+            </div>
+
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">Arus Kas Bersih</span>
+                    <div class="summary-icon icon-balance">⇄</div>
+                </div>
+
+                <h3 class="summary-amount text-balance">
+                    Rp{{ "{:,.0f}".format(monthly_balance).replace(",", ".") }}
+                </h3>
+
+                <p class="summary-note">
+                    Selisih pemasukan dan pengeluaran
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DOMPET -->
+
+    <section class="wallet-section">
+
+        <h2 class="section-title">
+            💳 Dompet Saya
+        </h2>
+
+        {% if accounts %}
+
+            <div class="wallet-grid">
+
+                {% for account in accounts %}
+
+                    <div class="wallet-card">
+
+                        <div class="wallet-top">
+                            <div class="wallet-icon">💰</div>
+                            <span class="wallet-label">My Wallet</span>
+                        </div>
+
+                        <h3 class="wallet-name">
+                            {{ account.name }}
+                        </h3>
+
+                        <p class="wallet-amount">
+                            Rp{{ "{:,.0f}".format(account.current_balance).replace(",", ".") }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <span>👛</span>
+                <p>Belum ada dompet yang tersedia.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- TRANSAKSI TERBARU -->
+
+    <section class="transaction-section">
+
+        <div class="transaction-container">
+
+            <div class="transaction-header">
+                <h2>📋 Transaksi Terbaru</h2>
+                <p>Riwayat aktivitas keuangan terakhirmu.</p>
+            </div>
+
+            {% if recent_transactions %}
+
+                <div class="table-wrapper">
+
+                    <table class="transaction-table">
+
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Kategori</th>
+                                <th>Dompet</th>
+                                <th>Jenis</th>
+                                <th>Nominal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for transaction in recent_transactions %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ transaction.transaction_date.strftime('%d-%m-%Y') }}
+                                    </td>
+
+                                    <td class="category-name">
+                                        {{ transaction.category.name }}
+                                    </td>
+
+                                    <td class="wallet-name-table">
+                                        {{ transaction.account.name }}
+                                    </td>
+
+                                    <td>
+                                        {% if transaction.type == "income" %}
+
+                                            <span class="type-badge badge-income">
+                                                ↗ Pemasukan
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="type-badge badge-expense">
+                                                ↘ Pengeluaran
+                                            </span>
+
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if transaction.type == "income" %}
+
+                                            <span class="amount-income">
+                                                + Rp{{ "{:,.0f}".format(transaction.amount).replace(",", ".") }}
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="amount-expense">
+                                                - Rp{{ "{:,.0f}".format(transaction.amount).replace(",", ".") }}
+                                            </span>
+
+                                        {% endif %}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state" style="border: none;">
+                    <span>📝</span>
+                    <p>Belum ada transaksi yang tercatat.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- MENU PENGELOLAAN -->
+
+    <section class="menu-section">
+
+        <h2 class="section-title">
+            ⚙️ Menu Pengelolaan
+        </h2>
+
+        <div class="menu-grid">
+
+            <a href="{{ url_for('wallets.index') }}" class="menu-card">
+
+                <div class="menu-icon">💳</div>
+
+                <div class="menu-info">
+                    <h3>Kelola Dompet</h3>
+                    <p>Atur dompet keuanganmu</p>
+                </div>
+
+                <span class="menu-arrow">›</span>
+
+            </a>
+
+
+            <a href="{{ url_for('categories.index') }}" class="menu-card">
+
+                <div class="menu-icon">🏷️</div>
+
+                <div class="menu-info">
+                    <h3>Kelola Kategori</h3>
+                    <p>Atur kategori transaksi</p>
+                </div>
+
+                <span class="menu-arrow">›</span>
+
+            </a>
+
+
+            <a href="{{ url_for('transactions.index') }}" class="menu-card">
+
+                <div class="menu-icon">📊</div>
+
+                <div class="menu-info">
+                    <h3>Kelola Transaksi</h3>
+                    <p>Catat pemasukan dan pengeluaran</p>
+                </div>
+
+                <span class="menu-arrow">›</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const dashboard = document.querySelector(".dashboard");
+
+        if (!dashboard) return;
+
+        const cards = dashboard.querySelectorAll(
+            ".summary-card, .wallet-card, .menu-card"
+        );
+
+        cards.forEach((card, index) => {
+
+            card.style.opacity = "0";
+            card.style.transform = "translateY(12px)";
+
+            setTimeout(() => {
+
+                card.style.transition =
+                    "opacity 0.4s ease, transform 0.4s ease";
+
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+
+            }, 70 * index);
+
+        });
+
+    });
+</script>
+
+{% endblock %}

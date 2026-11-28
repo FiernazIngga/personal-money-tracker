@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+
+{% block title %}Transaksi Saya{% endblock %}
+
+{% block content %}
+
+<style>
+    .transaction-page {
+        --bg: #111c2e;
+        --border: #263449;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --green: #34d399;
+        --red: #fb7185;
+        color: var(--text);
+        padding: 12px 0 40px;
+    }
+
+    .transaction-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .transaction-header h1 {
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin: 0 0 8px;
+    }
+
+    .transaction-header p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .transaction-add-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: var(--green);
+        color: #06251b;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .transaction-add-btn:hover {
+        background: #6ee7b7;
+        transform: translateY(-2px);
+    }
+
+    .transaction-table-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .transaction-table-heading {
+        padding: 20px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .transaction-table-heading h2 {
+        font-size: 17px;
+        margin: 0 0 5px;
+    }
+
+    .transaction-table-heading p {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .transaction-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .transaction-table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .transaction-table th {
+        padding: 14px 17px;
+        color: var(--muted);
+        background: #0d1727;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+    .transaction-table td {
+        padding: 16px 17px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: #dbe4ef;
+        vertical-align: middle;
+    }
+
+    .transaction-table tbody tr {
+        transition: background 0.2s ease;
+    }
+
+    .transaction-table tbody tr:hover {
+        background: rgba(148, 163, 184, 0.045);
+    }
+
+    .transaction-date {
+        white-space: nowrap;
+        color: var(--muted) !important;
+    }
+
+    .transaction-account {
+        font-weight: 600;
+    }
+
+    .transaction-category {
+        color: #cbd5e1 !important;
+    }
+
+    .transaction-type {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .transaction-income {
+        color: var(--green);
+        background: rgba(52, 211, 153, 0.1);
+    }
+
+    .transaction-expense {
+        color: var(--red);
+        background: rgba(251, 113, 133, 0.1);
+    }
+
+    .transaction-amount {
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+    .amount-income {
+        color: var(--green) !important;
+    }
+
+    .amount-expense {
+        color: var(--red) !important;
+    }
+
+    .transaction-description {
+        max-width: 180px;
+        color: var(--muted) !important;
+        overflow-wrap: anywhere;
+    }
+
+    .transaction-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .transaction-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 33px;
+        height: 33px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.2s ease;
+    }
+
+    .transaction-edit {
+        color: #60a5fa;
+    }
+
+    .transaction-edit:hover {
+        border-color: #60a5fa;
+        background: rgba(96, 165, 250, 0.1);
+    }
+
+    .transaction-delete {
+        color: var(--red);
+    }
+
+    .transaction-delete:hover {
+        border-color: var(--red);
+        background: rgba(251, 113, 133, 0.1);
+    }
+
+    .transaction-delete-form {
+        margin: 0;
+    }
+
+    .transaction-empty {
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    .transaction-empty-icon {
+        font-size: 42px;
+        margin-bottom: 13px;
+    }
+
+    .transaction-empty h3 {
+        font-size: 18px;
+        margin: 0 0 8px;
+    }
+
+    .transaction-empty p {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 20px;
+    }
+
+    @media (max-width: 600px) {
+        .transaction-header h1 {
+            font-size: 24px;
+        }
+
+        .transaction-add-btn {
+            width: 100%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .transaction-add-btn,
+        .transaction-table tbody tr,
+        .transaction-action {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="transaction-page">
+
+    <div class="transaction-header">
+        <div>
+            <h1>Daftar Transaksi</h1>
+            <p>Pantau dan kelola seluruh pemasukan serta pengeluaranmu.</p>
+        </div>
+
+        <a href="{{ url_for('transactions.add') }}" class="transaction-add-btn">
+            ＋ Tambah Transaksi
+        </a>
+    </div>
+
+    <div class="transaction-table-card">
+
+        <div class="transaction-table-heading">
+            <h2>Riwayat Transaksi</h2>
+            <p>Daftar seluruh transaksi yang telah kamu catat.</p>
+        </div>
+
+        {% if transactions %}
+
+            <div class="transaction-table-scroll">
+
+                <table class="transaction-table">
+
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Dompet</th>
+                            <th>Kategori</th>
+                            <th>Jenis</th>
+                            <th>Nominal</th>
+                            <th>Keterangan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for transaction in transactions %}
+
+                            <tr>
+                                <td class="transaction-date">
+                                    {{ transaction.transaction_date.strftime('%d-%m-%Y') }}
+                                </td>
+
+                                <td class="transaction-account">
+                                    {{ transaction.account.name }}
+                                </td>
+
+                                <td class="transaction-category">
+                                    {{ transaction.category.name }}
+                                </td>
+
+                                <td>
+                                    {% if transaction.type == "income" %}
+                                        <span class="transaction-type transaction-income">
+                                            ↙ Pemasukan
+                                        </span>
+                                    {% else %}
+                                        <span class="transaction-type transaction-expense">
+                                            ↗ Pengeluaran
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td class="transaction-amount {% if transaction.type == 'income' %}amount-income{% else %}amount-expense{% endif %}">
+                                    {% if transaction.type == "income" %}+{% else %}−{% endif %}Rp{{ "{:,.0f}".format(transaction.amount).replace(",", ".") }}
+                                </td>
+
+                                <td class="transaction-description">
+                                    {{ transaction.description or "-" }}
+                                </td>
+
+                                <td>
+                                    <div class="transaction-actions">
+
+                                        <a
+                                            href="{{ url_for('transactions.edit', transaction_id=transaction.id) }}"
+                                            class="transaction-action transaction-edit"
+                                            title="Edit transaksi"
+                                            aria-label="Edit transaksi"
+                                        >
+                                            ✎
+                                        </a>
+
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for('transactions.delete', transaction_id=transaction.id) }}"
+                                            class="transaction-delete-form"
+                                            onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="csrf_token"
+                                                value="{{ csrf_token() }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="transaction-action transaction-delete"
+                                                title="Hapus transaksi"
+                                                aria-label="Hapus transaksi"
+                                            >
+                                                ×
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="transaction-empty">
+                <div class="transaction-empty-icon">⇄</div>
+                <h3>Belum Ada Transaksi</h3>
+                <p>Mulai catat pemasukan dan pengeluaranmu agar keuangan lebih terpantau.</p>
+
+                <a href="{{ url_for('transactions.add') }}" class="transaction-add-btn">
+                    ＋ Tambah Transaksi
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

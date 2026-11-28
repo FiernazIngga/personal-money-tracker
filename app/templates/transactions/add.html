@@ -1,0 +1,525 @@
+{% extends "base.html" %}
+
+{% block title %}Tambah Transaksi{% endblock %}
+
+{% block content %}
+
+<style>
+    .transaction-form-page {
+        --bg: #111c2e;
+        --border: #263449;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --green: #34d399;
+        --blue: #60a5fa;
+        color: var(--text);
+        padding: 12px 0 40px;
+    }
+
+    .transaction-form-header {
+        margin-bottom: 25px;
+    }
+
+    .transaction-form-header h1 {
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin: 0 0 8px;
+    }
+
+    .transaction-form-header p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .transaction-form-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .transaction-form-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .transaction-form-card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 22px 25px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .transaction-form-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(52, 211, 153, 0.12);
+        border-radius: 13px;
+        color: var(--green);
+        font-size: 22px;
+    }
+
+    .transaction-form-card-header h2 {
+        font-size: 17px;
+        margin: 0 0 5px;
+    }
+
+    .transaction-form-card-header p {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .transaction-form {
+        padding: 25px;
+    }
+
+    .transaction-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 21px 18px;
+    }
+
+    .transaction-field {
+        min-width: 0;
+    }
+
+    .transaction-field.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .transaction-field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 9px;
+        color: #e2e8f0;
+    }
+
+    .transaction-field input,
+    .transaction-field select,
+    .transaction-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: #0b1220;
+        color: var(--text);
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .transaction-field input:focus,
+    .transaction-field select:focus,
+    .transaction-field textarea:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.1);
+    }
+
+    .transaction-field select {
+        cursor: pointer;
+    }
+
+    .transaction-field textarea {
+        min-height: 105px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .transaction-field textarea::placeholder,
+    .transaction-field input::placeholder {
+        color: #64748b;
+    }
+
+    .transaction-field small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 8px;
+    }
+
+    .transaction-form-info {
+        display: flex;
+        gap: 10px;
+        padding: 13px 15px;
+        background: rgba(96, 165, 250, 0.07);
+        border: 1px solid rgba(96, 165, 250, 0.18);
+        border-radius: 9px;
+        color: #93c5fd;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-top: 23px;
+        margin-bottom: 25px;
+    }
+
+    .transaction-form-actions {
+        display: flex;
+        gap: 12px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
+
+    .transaction-form-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .transaction-submit {
+        flex: 1;
+        background: var(--green);
+        color: #06251b;
+        border: 1px solid var(--green);
+    }
+
+    .transaction-submit:hover {
+        background: #6ee7b7;
+        transform: translateY(-2px);
+    }
+
+    .transaction-cancel {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border);
+    }
+
+    .transaction-cancel:hover {
+        color: var(--text);
+        border-color: #64748b;
+    }
+
+    .transaction-warning {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 22px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+    }
+
+    .transaction-warning-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        background: rgba(251, 191, 36, 0.1);
+        color: #fbbf24;
+        font-size: 21px;
+    }
+
+    .transaction-warning h3 {
+        font-size: 15px;
+        margin: 0 0 7px;
+    }
+
+    .transaction-warning p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 0 0 13px;
+    }
+
+    .transaction-warning a {
+        display: inline-block;
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .transaction-warning a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .transaction-form-header h1 {
+            font-size: 24px;
+        }
+
+        .transaction-form-card-header,
+        .transaction-form {
+            padding: 20px;
+        }
+
+        .transaction-form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .transaction-field.full-width {
+            grid-column: auto;
+        }
+
+        .transaction-form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .transaction-form-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .transaction-warning {
+            padding: 18px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .transaction-form-btn {
+            transition: none;
+        }
+
+        .transaction-submit:hover {
+            transform: none;
+        }
+    }
+</style>
+
+<div class="transaction-form-page">
+
+    <div class="transaction-form-header">
+        <h1>Tambah Transaksi</h1>
+        <p>Catat pemasukan dan pengeluaran untuk memantau keuanganmu.</p>
+    </div>
+
+    <div class="transaction-form-container">
+
+        {% if not accounts %}
+
+            <div class="transaction-warning">
+                <div class="transaction-warning-icon">!</div>
+
+                <div>
+                    <h3>Dompet Belum Tersedia</h3>
+
+                    <p>
+                        Kamu belum memiliki dompet. Buat dompet terlebih dahulu
+                        sebelum mulai mencatat transaksi.
+                    </p>
+
+                    <a href="{{ url_for('wallets.add') }}">
+                        ＋ Buat Dompet Sekarang →
+                    </a>
+                </div>
+            </div>
+
+        {% elif not categories %}
+
+            <div class="transaction-warning">
+                <div class="transaction-warning-icon">!</div>
+
+                <div>
+                    <h3>Kategori Belum Tersedia</h3>
+
+                    <p>
+                        Kamu belum memiliki kategori transaksi. Tambahkan
+                        kategori terlebih dahulu agar transaksi dapat dikelompokkan.
+                    </p>
+
+                    <a href="{{ url_for('categories.add') }}">
+                        ＋ Buat Kategori Sekarang →
+                    </a>
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="transaction-form-card">
+
+                <div class="transaction-form-card-header">
+                    <div class="transaction-form-icon">＋</div>
+
+                    <div>
+                        <h2>Informasi Transaksi</h2>
+                        <p>Lengkapi informasi transaksi yang ingin dicatat.</p>
+                    </div>
+                </div>
+
+                <form method="POST" class="transaction-form">
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <div class="transaction-form-grid">
+
+                        <div class="transaction-field">
+                            <label for="account_id">Pilih Dompet</label>
+
+                            <select id="account_id" name="account_id" required>
+                                <option value="">-- Pilih Dompet --</option>
+
+                                {% for account in accounts %}
+                                    <option value="{{ account.id }}">
+                                        {{ account.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <small>Pilih dompet yang digunakan untuk transaksi.</small>
+                        </div>
+
+                        <div class="transaction-field">
+                            <label for="type">Jenis Transaksi</label>
+
+                            <select id="type" name="type" required>
+                                <option value="">-- Pilih Jenis --</option>
+                                <option value="income">Pemasukan</option>
+                                <option value="expense">Pengeluaran</option>
+                            </select>
+
+                            <small>Tentukan apakah uang masuk atau keluar.</small>
+                        </div>
+
+                        <div class="transaction-field full-width">
+                            <label for="category_id">Kategori</label>
+
+                            <select id="category_id" name="category_id" required>
+                                <option value="">-- Pilih Kategori --</option>
+
+                                {% for category in categories %}
+                                    <option
+                                        value="{{ category.id }}"
+                                        data-type="{{ category.type }}"
+                                    >
+                                        {{ category.name }}
+                                        ({{ "Pemasukan" if category.type == "income" else "Pengeluaran" }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <small>
+                                Kategori akan disesuaikan dengan jenis transaksi yang dipilih.
+                            </small>
+                        </div>
+
+                        <div class="transaction-field">
+                            <label for="amount">Nominal (Rupiah)</label>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                name="amount"
+                                min="1"
+                                step="1"
+                                placeholder="Contoh: 50000"
+                                required
+                            >
+
+                            <small>Masukkan nominal tanpa simbol Rp.</small>
+                        </div>
+
+                        <div class="transaction-field">
+                            <label for="transaction_date">Tanggal Transaksi</label>
+
+                            <input
+                                type="date"
+                                id="transaction_date"
+                                name="transaction_date"
+                                value="{{ today }}"
+                                required
+                            >
+
+                            <small>Tanggal ketika transaksi dilakukan.</small>
+                        </div>
+
+                        <div class="transaction-field full-width">
+                            <label for="description">Keterangan</label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                placeholder="Contoh: Makan siang, gaji bulanan, belanja kebutuhan..."
+                            ></textarea>
+
+                            <small>Tambahkan catatan untuk memperjelas transaksi (opsional).</small>
+                        </div>
+
+                    </div>
+
+                    <div class="transaction-form-info">
+                        <span>ⓘ</span>
+                        <span>
+                            Pastikan dompet, kategori, nominal, dan tanggal sudah sesuai sebelum menyimpan transaksi.
+                        </span>
+                    </div>
+
+                    <div class="transaction-form-actions">
+
+                        <a
+                            href="{{ url_for('transactions.index') }}"
+                            class="transaction-form-btn transaction-cancel"
+                        >
+                            ← Kembali
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="transaction-form-btn transaction-submit"
+                        >
+                            ＋ Simpan Transaksi
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% if accounts and categories %}
+<script>
+    const typeSelect = document.getElementById("type");
+    const categorySelect = document.getElementById("category_id");
+
+    function filterCategories() {
+        const selectedType = typeSelect.value;
+
+        categorySelect.value = "";
+
+        for (const option of categorySelect.options) {
+            if (!option.value) {
+                option.hidden = false;
+                continue;
+            }
+
+            option.hidden = option.dataset.type !== selectedType;
+        }
+    }
+
+    typeSelect.addEventListener("change", filterCategories);
+
+    filterCategories();
+</script>
+{% endif %}
+
+{% endblock %}

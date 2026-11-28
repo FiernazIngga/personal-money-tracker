@@ -1,0 +1,533 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login - Money Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+    .login-page {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 25px 15px;
+        color: #f1f5f9;
+        font-family: Arial, sans-serif;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 950px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #111c2e;
+        border: 1px solid #263449;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+    }
+
+    /* LEFT PANEL */
+
+    .login-intro {
+        padding: 55px 40px;
+        background: linear-gradient(145deg, #064e3b, #065f46, #0b1220);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-intro::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 50%;
+        right: -130px;
+        top: -100px;
+        box-shadow:
+            0 0 0 30px rgba(255,255,255,0.025),
+            0 0 0 60px rgba(255,255,255,0.025);
+    }
+
+    .intro-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .intro-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 65px;
+        font-weight: 800;
+        font-size: 18px;
+    }
+
+    .intro-logo-icon {
+        width: 40px;
+        height: 40px;
+        background: #34d399;
+        color: #064e3b;
+        border-radius: 11px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+    }
+
+    .intro-title {
+        font-size: 36px;
+        line-height: 1.2;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+    }
+
+    .intro-title span {
+        color: #6ee7b7;
+    }
+
+    .intro-description {
+        color: #d1fae5;
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 350px;
+    }
+
+    .intro-features {
+        margin-top: 35px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .intro-feature {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        color: #d1fae5;
+    }
+
+    .intro-check {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgba(52,211,153,0.2);
+        color: #6ee7b7;
+        flex-shrink: 0;
+    }
+
+    .intro-footer {
+        position: relative;
+        z-index: 1;
+        margin-top: 60px;
+        color: #a7f3d0;
+        font-size: 12px;
+    }
+
+    /* RIGHT PANEL */
+
+    .login-form-panel {
+        padding: 55px 45px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .form-heading {
+        margin-bottom: 35px;
+    }
+
+    .form-heading h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+        letter-spacing: -0.7px;
+    }
+
+    .form-heading p {
+        color: #94a3b8;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* INPUT */
+
+    .form-group {
+        margin-bottom: 23px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #e2e8f0;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        font-size: 17px;
+        pointer-events: none;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 15px 45px;
+        background: #0b1220;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        outline: none;
+        color: #f1f5f9;
+        font-size: 14px;
+        transition: 0.2s ease;
+    }
+
+    .form-input::placeholder {
+        color: #64748b;
+    }
+
+    .form-input:focus {
+        border-color: #34d399;
+        box-shadow: 0 0 0 3px rgba(52,211,153,0.1);
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        cursor: pointer;
+        font-size: 17px;
+        padding: 5px;
+    }
+
+    .password-toggle:hover {
+        color: #34d399;
+    }
+
+    /* SUBMIT */
+
+    .login-submit {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #34d399;
+        color: #064e3b;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.25s ease;
+        margin-top: 8px;
+    }
+
+    .login-submit:hover {
+        background: #6ee7b7;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(52,211,153,0.15);
+    }
+
+    .login-submit:disabled {
+        opacity: 0.7;
+        cursor: wait;
+        transform: none;
+    }
+
+    .register-link {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 13px;
+        color: #94a3b8;
+    }
+
+    .register-link a {
+        color: #34d399;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .register-link a:hover {
+        color: #6ee7b7;
+        text-decoration: underline;
+    }
+
+    .security-note {
+        text-align: center;
+        margin-top: 35px;
+        padding-top: 20px;
+        border-top: 1px solid #263449;
+        color: #64748b;
+        font-size: 11px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 750px) {
+        .login-container {
+            max-width: 480px;
+            grid-template-columns: 1fr;
+        }
+
+        .login-intro {
+            padding: 30px;
+        }
+
+        .intro-logo {
+            margin-bottom: 30px;
+        }
+
+        .intro-title {
+            font-size: 28px;
+        }
+
+        .intro-features {
+            display: none;
+        }
+
+        .intro-footer {
+            margin-top: 25px;
+        }
+
+        .login-form-panel {
+            padding: 40px 30px;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .login-page {
+            padding: 10px 0;
+        }
+
+        .login-intro,
+        .login-form-panel {
+            padding: 28px 22px;
+        }
+
+        .form-heading h1 {
+            font-size: 25px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .login-submit,
+        .form-input {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <!-- LEFT PANEL -->
+
+        <section class="login-intro">
+
+            <div class="intro-content">
+
+                <div class="intro-logo">
+                    <div class="intro-logo-icon">₿</div>
+                    <span>MoneyTracker</span>
+                </div>
+
+                <h2 class="intro-title">
+                    Welcome Back to Your
+                    <span>Financial Journey.</span>
+                </h2>
+
+                <p class="intro-description">
+                    Kelola keuangan pribadi dengan lebih teratur.
+                    Pantau setiap pemasukan dan pengeluaran,
+                    serta ambil kendali atas kondisi finansialmu.
+                </p>
+
+                <div class="intro-features">
+
+                    <div class="intro-feature">
+                        <div class="intro-check">✓</div>
+                        <span>Pantau seluruh saldo dompetmu</span>
+                    </div>
+
+                    <div class="intro-feature">
+                        <div class="intro-check">✓</div>
+                        <span>Catat pemasukan dan pengeluaran</span>
+                    </div>
+
+                    <div class="intro-feature">
+                        <div class="intro-check">✓</div>
+                        <span>Kelola keuangan dalam satu tempat</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="intro-footer">
+                Manage your money. Build your future.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+
+        <section class="login-form-panel">
+
+            <div class="form-heading">
+                <h1>Login Akun</h1>
+                <p>
+                    Masukkan email dan password untuk melanjutkan
+                    ke akun Money Tracker milikmu.
+                </p>
+            </div>
+
+            <form method="POST" id="loginForm">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}">
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">Alamat Email</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="nama@email.com"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="Masukkan password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Tampilkan password">
+                            ◉
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button type="submit" class="login-submit" id="loginButton">
+                    Login Sekarang →
+                </button>
+
+            </form>
+
+            <div class="register-link">
+                Belum punya akun?
+                <a href="{{ url_for('auth.register') }}">
+                    Daftar sekarang
+                </a>
+            </div>
+
+            <div class="security-note">
+                🔒 Your account security matters to us.
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Show / Hide Password
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function () {
+
+            const isPassword =
+                passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+
+            togglePassword.textContent = isPassword ? "◎" : "◉";
+
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Sembunyikan password" : "Tampilkan password"
+            );
+
+        });
+
+        // Prevent accidental repeated submission
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+
+        loginForm.addEventListener("submit", function () {
+
+            if (!loginForm.checkValidity()) return;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Memproses login...";
+
+        });
+
+    });
+</script>
+
+{% endblock %}
